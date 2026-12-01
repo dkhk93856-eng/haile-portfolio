@@ -1,255 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haile Kenenisa Urgecha | Portfolio</title>
-    
-    <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Google Fonts (Inter & Fira Code) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Forecast App</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0a1624, #14283d); min-height: 100vh; color: #eef5ff; display: flex; }
+.sidebar { width: 300px; height: 100vh; background: rgba(10,22,36,0.98); border-right: 1px solid rgba(127,201,255,0.2); padding: 1.5rem 1rem; overflow-y: auto; position: fixed; left: 0; top: 0; z-index: 100; }
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(127,201,255,0.2); }
+.sidebar-header h2 { font-size: 1.1rem; color: #7dd3fc; }
+.sidebar-header button { background: transparent; border: none; color: #7dd3fc; cursor: pointer; font-size: 1rem; }
+.sb-section { margin-bottom: 1.2rem; }
+.sb-section h3 { font-size: 0.75rem; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
+.about-card { background: linear-gradient(135deg, rgba(58,134,201,0.15), rgba(129,90,220,0.1)); border: 1px solid rgba(127,201,255,0.2); border-radius: 1rem; padding: 1rem; }
+.about-card .logo { font-size: 2rem; text-align: center; margin-bottom: 0.5rem; }
+.about-card h4 { font-size: 0.95rem; text-align: center; margin-bottom: 0.3rem; }
+.about-card p { font-size: 0.8rem; color: #9bb7d4; line-height: 1.5; }
+.settings-card, .status-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(127,201,255,0.15); border-radius: 1rem; padding: 0.8rem; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 0.8rem; display: flex; align-items: center; gap: 0.4rem; }
+.setting-action { background: linear-gradient(135deg, #3a86c9, #2f6f9f); color: white; border: none; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.7rem; font-weight: 600; cursor: pointer; }
+.setting-action:hover { filter: brightness(1.15); }
+.status-row { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0; font-size: 0.75rem; }
+.status-row .label { color: #9bb7d4; }
+.status-row .value { color: #eef5ff; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.status-dot.green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+.status-dot.red { background: #ef4444; }
+.status-dot.yellow { background: #facc15; }
+.main-content { flex: 1; margin-left: 300px; padding: 1.5rem; min-height: 100vh; }
+.container { max-width: 1100px; margin: 0 auto; }
+h1 { text-align: center; font-size: 1.9rem; margin-bottom: 1.5rem; background: linear-gradient(135deg, #7fc9ff, #b39dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.search-wrapper { position: relative; margin-bottom: 1rem; }
+.search-box { display: flex; gap: 0.5rem; background: rgba(255,255,255,0.05); padding: 0.5rem; border-radius: 50px; border: 1px solid rgba(127,201,255,0.3); }
+#cityInput { flex: 1; background: transparent; border: none; padding: 0.8rem 1rem; color: white; font-size: 1rem; outline: none; }
+#cityInput::placeholder { color: rgba(180,215,245,0.5); }
+button.search-btn { background: linear-gradient(135deg, #3a86c9, #2f6f9f); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 50px; cursor: pointer; font-weight: 600; }
+button.search-btn:hover { filter: brightness(1.15); }
+.suggestions { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: rgba(15, 30, 48, 0.98); border: 1px solid rgba(127, 201, 255, 0.35); border-radius: 1rem; max-height: 400px; overflow-y: auto; z-index: 999; display: none; box-shadow: 0 15px 35px rgba(0,0,0,0.7); }
+.suggestions.visible { display: block; }
+.suggestion-item { padding: 0.8rem 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.suggestion-item:hover { background: rgba(47, 111, 159, 0.4); }
+.suggestion-item .main { font-weight: 600; }
+.suggestion-item .sub { font-size: 0.75rem; color: #9bb7d4; margin-top: 3px; }
+.suggestion-item .country-badge { display: inline-block; background: rgba(127,201,255,0.2); color: #7dd3fc; padding: 1px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-right: 4px; }
+#status { text-align: center; padding: 0.8rem; color: #7fc9ff; min-height: 2.5rem; font-weight: 500; }
+.weather-card { background: linear-gradient(135deg, rgba(58,134,201,0.3), rgba(129,90,220,0.2)); border-radius: 2rem; padding: 2rem; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.1); }
+.weather-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+.location-info { flex: 1; min-width: 250px; }
+.location-info h2 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+.location-info .country { color: #9bb7d4; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.location-info .coords { color: #7dd3fc; font-size: 0.8rem; font-family: monospace; }
+.zone-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.zone-badge { padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.zone-north { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+.zone-south { background: rgba(251,113,133,0.2); color: #fb7185; }
+.zone-east { background: rgba(250,204,21,0.2); color: #facc15; }
+.zone-west { background: rgba(167,139,250,0.2); color: #a78bfa; }
+.zone-center { background: rgba(34,197,94,0.2); color: #22c55e; }
+.temp-big { font-size: 4.5rem; font-weight: 800; background: linear-gradient(180deg, #fff, #ffd166); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.details { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.7rem; margin-bottom: 1.5rem; }
+.detail { background: rgba(255,255,255,0.06); padding: 1rem; border-radius: 1rem; text-align: center; }
+.detail .icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.detail .label { font-size: 0.7rem; text-transform: uppercase; color: #9bb7d4; margin-bottom: 0.3rem; }
+.detail .value { font-size: 1.1rem; font-weight: 700; }
+.charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1rem; }
+.chart-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(127,201,255,0.15); border-radius: 1.5rem; padding: 1.3rem; }
+.chart-card h3 { font-size: 0.95rem; color: #7dd3fc; margin-bottom: 1rem; }
+.chart-card canvas { width: 100%; height: 200px; display: block; background: rgba(0,0,0,0.15); border-radius: 0.7rem; }
+.gauge-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px; }
+.gauge-canvas { width: 200px !important; height: 200px !important; background: transparent !important; }
+.gauge-label { font-size: 0.8rem; color: #9bb7d4; margin-top: 0.5rem; }
+@media (max-width: 900px) { .sidebar { transform: translateX(-100%); transition: transform 0.3s; } .sidebar.mobile-open { transform: translateX(0); } .main-content { margin-left: 0; } }
+</style>
 </head>
 <body>
 
-    <!-- ==========================================
-         NAVIGATION BAR
-    =========================================== -->
-    <nav class="navbar">
-        <a href="#hero" class="logo">HK.dev</a>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact" class="btn-nav">Contact Me</a></li>
-        </ul>
-    </nav>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>🌤️ Weather App</h2>
+        <button onclick="document.getElementById('sidebar').classList.remove('mobile-open')">✕</button>
+    </div>
+    <div class="sb-section">
+        <h3>ℹ️ About</h3>
+        <div class="about-card">
+            <div class="logo">🌦️</div>
+            <h4>Weather Forecast</h4>
+            <p>Real-time weather with country selection, compass, zones, and SQLite database.</p>
+        </div>
+    </div>
+    <div class="sb-section">
+        <h3>📊 Status</h3>
+        <div class="status-card">
+            <div class="status-row"><span class="label">Backend</span><span class="value"><span class="status-dot yellow" id="backendDot"></span><span id="backendStatus">Checking</span></span></div>
+            <div class="status-row"><span class="label">Database</span><span class="value"><span class="status-dot yellow" id="dbDot"></span><span id="dbStatus">Checking</span></span></div>
+            <div class="status-row"><span class="label">Searches</span><span class="value" id="statSearches">0</span></div>
+        </div>
+    </div>
+</aside>
 
-    <!-- ==========================================
-         HERO SECTION
-    =========================================== -->
-    <section id="hero">
-        <div class="hero-background"></div>
-        
-        <div class="hero-container">
-            <!-- Left Side: Text Content -->
-            <div class="hero-content">
-                <p class="greeting">WELCOME TO MY PORTFOLIO</p>
-                <h1 class="name">Hi, I'm Haile<br><span>Kenenisa</span></h1>
-                <h2 class="title">Professional Web Developer</h2>
-                
-                <p class="summary">
-                    I am a passionate developer dedicated to building beautiful, responsive, and user-friendly web applications. I specialize in turning complex problems into simple, elegant digital solutions.
-                </p>
-
-                <!-- Tech Stack Badges -->
-                <div class="hero-specialties">
-                    <span><i class="fab fa-html5"></i> HTML5</span>
-                    <span><i class="fab fa-css3-alt"></i> CSS3</span>
-                    <span><i class="fab fa-js"></i> JavaScript</span>
-                    <span><i class="fab fa-react"></i> React</span>
+<main class="main-content">
+<div class="container">
+    <h1>🌤️ Weather Forecast App</h1>
+    <div class="search-wrapper">
+        <div class="search-box">
+            <input id="cityInput" placeholder="Type a city name (e.g., Victoria, San Jose)..." autocomplete="off">
+            <button class="search-btn" onclick="searchWeather()">🔍 Search</button>
+        </div>
+        <div class="suggestions" id="suggestions"></div>
+    </div>
+    <div id="status">Ready. Type a city name to begin.</div>
+    <div id="weatherDisplay" style="display:none;">
+        <div class="weather-card">
+            <div class="weather-header">
+                <div class="location-info">
+                    <h2 id="cityName">—</h2>
+                    <div class="country" id="countryText">—</div>
+                    <div class="coords" id="coordsText">—</div>
+                    <div class="zone-badges" id="zoneBadges"></div>
                 </div>
-
-                <!-- Call to Action Buttons -->
-                <div class="hero-btns">
-                    <a href="#projects" class="btn primary-btn">View My Work <i class="fas fa-arrow-right"></i></a>
-                    <a href="#contact" class="btn outline-btn">Hire Me</a>
-                </div>
-
-                <!-- Social Links -->
-                <div class="hero-socials">
-                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                    <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-
-            <!-- Right Side: Profile Image -->
-            <div class="hero-photo-container">
-                <div class="photo-decoration"></div>
-                <div class="hero-photo-frame">
-                    <img src="image.png" alt="Haile Kenenisa Profile" class="hero-profile-pic">
-                </div>
-                <div class="photo-caption">
-                    <span class="online-dot"></span> Available for work
+                <div class="temp-block" style="text-align:right;">
+                    <div class="temp-big" id="temp">—°</div>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- ==========================================
-         ABOUT SECTION
-    =========================================== -->
-    <section id="about" class="section">
-        <h2 class="section-title">About <span>Me</span></h2>
-        
-        <div class="about-content">
-            <div class="about-text">
-                <h3>Developing with Purpose</h3>
-                <p>
-                    Hello! I'm Haile, a developer based in Ethiopia. My journey in web development started with a curiosity about how websites work, and it has grown into a full-time passion. 
-                </p>
-                <p>
-                    I enjoy the challenge of creating seamless user experiences. Whether it's a simple landing page or a complex web application, I focus on writing clean code and designing intuitive interfaces.
-                </p>
-                
-                <div class="about-details">
-                    <div><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</div>
-                    <div><i class="fas fa-graduation-cap"></i> Computer Science</div>
-                    <div><i class="fas fa-code"></i> Full Stack Developer</div>
-                </div>
-            </div>
-
-            <div class="about-highlight">
-                <div class="highlight-icon"><i class="fas fa-rocket"></i></div>
-                <h3>My Mission</h3>
-                <p>To leverage technology to solve real-world problems and help businesses establish a strong, professional online presence.</p>
-            </div>
+        <div class="details">
+            <div class="detail"><div class="icon">💧</div><div class="label">Humidity</div><div class="value" id="humidity">—%</div></div>
+            <div class="detail"><div class="icon">💨</div><div class="label">Wind</div><div class="value" id="wind">— m/s</div></div>
+            <div class="detail"><div class="icon">🌡️</div><div class="label">Pressure</div><div class="value" id="pressure">— hPa</div></div>
+            <div class="detail"><div class="icon">☀️</div><div class="label">UV Index</div><div class="value" id="uv">—</div></div>
+            <div class="detail"><div class="icon">🌅</div><div class="label">Sunrise</div><div class="value" id="sunrise">—</div></div>
+            <div class="detail"><div class="icon">🌇</div><div class="label">Sunset</div><div class="value" id="sunset">—</div></div>
         </div>
-    </section>
-
-    <!-- ==========================================
-         SKILLS SECTION
-    =========================================== -->
-    <section id="skills" class="section">
-        <h2 class="section-title">My <span>Skills</span></h2>
-        
-        <div class="skills-grid">
-            <!-- Skill 1 -->
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fab fa-html5"></i></div>
-                <h3>HTML & CSS</h3>
-                <p>Building clean, semantic layouts and responsive designs.</p>
-                <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
-            </div>
-
-            <!-- Skill 2 -->
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fab fa-js"></i></div>
-                <h3>JavaScript</h3>
-                <p>Creating interactive, dynamic, and functional web applications.</p>
-                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
-            </div>
-
-            <!-- Skill 3 -->
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fab fa-react"></i></div>
-                <h3>React.js</h3>
-                <p>Developing modern, component-based user interfaces.</p>
-                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
-            </div>
-
-            <!-- Skill 4 -->
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fas fa-database"></i></div>
-                <h3>Backend & DB</h3>
-                <p>Working with Node.js, Express, and MongoDB.</p>
-                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
-            </div>
+        <div class="charts-grid">
+            <div class="chart-card"><h3>🌡️ Current Temperature</h3><div class="gauge-container"><canvas id="gaugeCanvas" class="gauge-canvas" width="200" height="200"></canvas><div class="gauge-label" id="gaugeLabel">—</div></div></div>
+            <div class="chart-card"><h3>⏰ Next 24 Hours</h3><canvas id="hourlyTempChart"></canvas></div>
+            <div class="chart-card"><h3>📅 7-Day Forecast</h3><canvas id="weeklyChart"></canvas></div>
         </div>
-    </section>
+    </div>
+</div>
+</main>
 
-    <!-- ==========================================
-         PROJECTS SECTION
-    =========================================== -->
-    <section id="projects" class="section">
-        <h2 class="section-title">Featured <span>Projects</span></h2>
-        <p class="section-intro">Here are some of the projects I have worked on recently.</p>
+<script>
+const BACKEND = 'https://weather-app-1.onrender.com';
+const GEO_API = 'https://geocoding-api.open-meteo.com/v1/search';
+let suggestTimer = null, currentUnit = 'C', currentWeatherData = null;
 
-        <div class="project-list">
-            
-            <!-- Project 1: FitTrack Pro -->
-            <div class="project-card">
-                <div class="project-image-container">
-                    <img src="fittruck.png.png" alt="FitTrack Pro Dashboard" class="project-img">
-                </div>
-                <div class="project-info">
-                    <p class="project-overline">WEB APPLICATION</p>
-                    <h3 class="project-title">FitTrack Pro</h3>
-                    <p class="project-description">
-                        A comprehensive fitness tracking dashboard that allows users to log workouts, track calories, and monitor their daily progress. Built with a focus on clean UI and data visualization.
-                    </p>
-                    <ul class="project-tech">
-                        <li>HTML/CSS</li>
-                        <li>JavaScript</li>
-                        <li>Chart.js</li>
-                    </ul>
-                    <div class="project-actions">
-                        <a href="#" class="btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a>
-                        <a href="#" class="link-btn">View Code <i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('mobile-open'); }
 
-            <!-- Project 2: Weather Forecast App -->
-            <div class="project-card">
-                <div class="project-image-container">
-                    <img src="Weather Forecast App Dashboard.png.png" alt="Weather Forecast App" class="project-img">
-                </div>
-                <div class="project-info">
-                    <p class="project-overline">API INTEGRATION</p>
-                    <h3 class="project-title">Weather Forecast App</h3>
-                    <p class="project-description">
-                        A real-time weather application that fetches data from a public API. It features a sleek dark-mode design, showing current conditions, a 7-day forecast, and detailed metrics like humidity and wind speed.
-                    </p>
-                    <ul class="project-tech">
-                        <li>JavaScript</li>
-                        <li>REST API</li>
-                        <li>CSS Flexbox</li>
-                    </ul>
-                    <div class="project-actions">
-                        <a href="#" class="btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a>
-                        <a href="#" class="link-btn">View Code <i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
+async function checkBackend() {
+    try {
+        const r = await fetch(`${BACKEND}/`);
+        if (!r.ok) throw new Error();
+        document.getElementById('backendDot').className = 'status-dot green';
+        document.getElementById('backendStatus').textContent = 'Online';
+        document.getElementById('dbDot').className = 'status-dot green';
+        document.getElementById('dbStatus').textContent = 'Connected';
+    } catch {
+        document.getElementById('backendDot').className = 'status-dot red';
+        document.getElementById('backendStatus').textContent = 'Offline';
+        document.getElementById('dbDot').className = 'status-dot red';
+        document.getElementById('dbStatus').textContent = 'Offline';
+    }
+}
 
-        </div>
-    </section>
+function getLatitudeZone(lat) {
+    if (lat >= 66.5) return { name: 'Arctic', color: 'north', emoji: '❄️' };
+    if (lat >= 23.5) return { name: 'North Zone', color: 'north', emoji: '⬆️' };
+    if (lat > -23.5) return { name: 'Tropical', color: 'center', emoji: '🌴' };
+    if (lat > -66.5) return { name: 'South Zone', color: 'south', emoji: '⬇️' };
+    return { name: 'Antarctic', color: 'south', emoji: '🧊' };
+}
+function getLongitudeZone(lon) {
+    const l = (lon % 360 + 360) % 360;
+    if (l < 45 || l >= 315) return { name: 'Central', color: 'center', emoji: '📍' };
+    if (l < 135) return { name: 'East Zone', color: 'east', emoji: '➡️' };
+    return { name: 'West Zone', color: 'west', emoji: '⬅️' };
+}
 
-    <!-- ==========================================
-         CONTACT SECTION
-    =========================================== -->
-    <section id="contact" class="section">
-        <div class="contact-container">
-            <h2 class="contact-title">Let's Work Together</h2>
-            <p class="contact-text">
-                I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
-            </p>
-            
-            <div class="contact-links">
-                <a href="mailto:haile@example.com" class="contact-item">
-                    <i class="fas fa-envelope"></i> haile@example.com
-                </a>
-                <a href="tel:+251900000000" class="contact-item">
-                    <i class="fas fa-phone-alt"></i> +251 900 000 000
-                </a>
-                <a href="https://t.me/yourusername" target="_blank" class="contact-item">
-                    <i class="fab fa-telegram-plane"></i> @haile_dev
-                </a>
-            </div>
-        </div>
-    </section>
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-    <!-- ==========================================
-         FOOTER
-    =========================================== -->
-    <footer class="footer">
-        <div class="socials">
-            <a href="#"><i class="fab fa-github"></i> GitHub</a>
-            <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
-        </div>
-        <p>Designed & Built by Haile Kenenisa Urgecha</p>
-        <p class="copyright">&copy; 2026 Haile Kenenisa. All Rights Reserved.</p>
-    </footer>
+document.getElementById('cityInput').addEventListener('input', () => {
+    const query = document.getElementById('cityInput').value.trim();
+    clearTimeout(suggestTimer);
+    if (query.length < 2) { document.getElementById('suggestions').classList.remove('visible'); return; }
+    suggestTimer = setTimeout(() => fetchSuggestions(query), 300);
+});
 
+async function fetchSuggestions(query) {
+    try {
+        const r = await fetch(`${GEO_API}?name=${encodeURIComponent(query)}&count=10&language=en&format=json`);
+        const data = await r.json();
+        renderSuggestionList(data.results || []);
+    } catch (err) {}
+}
+
+function renderSuggestionList(results) {
+    const box = document.getElementById('suggestions');
+    box.innerHTML = '';
+    if (results.length === 0) return;
+    results.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'suggestion-item';
+        div.innerHTML = `<div style="flex:1;"><div class="main">${escapeHtml(item.name)}</div><div class="sub"><span class="country-badge">🌍 ${escapeHtml(item.country || 'Unknown')}</span></div></div><span class="tag tag-similar">Select</span>`;
+        div.addEventListener('click', () => { document.getElementById('cityInput').value = item.name; box.classList.remove('visible'); loadCityWeather(item); });
+        box.appendChild(div);
+    });
+    box.classList.add('visible');
+}
+
+async function searchWeather() {
+    const city = document.getElementById('cityInput').value.trim();
+    if (!city) return;
+    document.getElementById('status').textContent = `Searching "${city}"...`;
+    document.getElementById('suggestions').classList.remove('visible');
+    try {
+        const r = await fetch(`${GEO_API}?name=${encodeURIComponent(city)}&count=10&language=en&format=json`);
+        const data = await r.json();
+        if (!data.results || data.results.length === 0) { document.getElementById('status').textContent = `❌ "${city}" not found.`; return; }
+        document.getElementById('status').textContent = `📍 Found ${data.results.length} cities. Pick the right one above.`;
+        renderSuggestionList(data.results);
+    } catch (err) {}
+}
+
+async function loadCityWeather(loc) {
+    document.getElementById('status').textContent = `Loading ${loc.name}, ${loc.country}...`;
+    try {
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current_weather=true&hourly=temperature_2m,relativehumidity_2m,windspeed_10m,precipitation,surface_pressure&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=7`);
+        const wData = await wRes.json();
+        currentWeatherData = { wData, loc };
+        renderWeather({ wData, loc });
+        document.getElementById('status').textContent = `✅ Loaded: ${loc.name}, ${loc.country}`;
+        try { await fetch(`${BACKEND}/history`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ city: loc.name, country: loc.country || '', latitude: loc.latitude, longitude: loc.longitude }) }); } catch (e) {}
+        checkBackend();
+    } catch (err) { document.getElementById('status').textContent = 'Error: ' + err.message; }
+}
+
+function renderWeather({ wData, loc }) {
+    const cur = wData.current_weather;
+    document.getElementById('weatherDisplay').style.display = 'block';
+    document.getElementById('cityName').textContent = loc.name;
+    document.getElementById('countryText').textContent = [loc.admin1, loc.country].filter(Boolean).join(', ');
+    document.getElementById('coordsText').textContent = `📍 ${loc.latitude.toFixed(4)}°, ${loc.longitude.toFixed(4)}°`;
+    
+    const latZ = getLatitudeZone(loc.latitude);
+    const lonZ = getLongitudeZone(loc.longitude);
+    document.getElementById('zoneBadges').innerHTML = `<span class="zone-badge zone-${latZ.color}">${latZ.emoji} ${latZ.name}</span><span class="zone-badge zone-${lonZ.color}">${lonZ.emoji} ${lonZ.name}</span>`;
+    
+    document.getElementById('temp').textContent = Math.round(convertTemp(cur.temperature)) + '°';
+    if (wData.hourly?.relativehumidity_2m?.[0] != null) document.getElementById('humidity').textContent = wData.hourly.relativehumidity_2m[0] + '%';
+    if (wData.hourly?.surface_pressure?.[0] != null) document.getElementById('pressure').textContent = Math.round(wData.hourly.surface_pressure[0]) + ' hPa';
+    document.getElementById('wind').textContent = cur.windspeed + ' m/s';
+    
+    if (wData.daily) {
+        if (wData.daily.uv_index_max?.[0] != null) document.getElementById('uv').textContent = wData.daily.uv_index_max[0].toFixed(1);
+        if (wData.daily.sunrise?.[0]) document.getElementById('sunrise').textContent = new Date(wData.daily.sunrise[0]).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+        if (wData.daily.sunset?.[0]) document.getElementById('sunset').textContent = new Date(wData.daily.sunset[0]).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    }
+
+    drawGauge(cur.temperature);
+    drawHourlyTempChart(wData.hourly);
+    drawWeeklyChart(wData.daily);
+}
+
+function convertTemp(c) { return currentUnit === 'C' ? c : c * 9 / 5 + 32; }
+
+/* CHARTS */
+function drawGauge(temp) {
+    const canvas = document.getElementById('gaugeCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 200, H = 200;
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2, r = 70;
+    const pct = Math.min(1, Math.max(0, (temp - -10) / 55));
+    const startAngle = Math.PI * 0.75, endAngle = Math.PI * 2.25;
+    ctx.beginPath(); ctx.arc(cx, cy, r, startAngle, endAngle); ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.stroke();
+    const angle = startAngle + (endAngle - startAngle) * pct;
+    const grad = ctx.createLinearGradient(0, 0, W, 0); grad.addColorStop(0, '#38bdf8'); grad.addColorStop(0.5, '#facc15'); grad.addColorStop(1, '#fb7185');
+    ctx.beginPath(); ctx.arc(cx, cy, r, startAngle, angle); ctx.strokeStyle = grad; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px Segoe UI'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(Math.round(convertTemp(temp)) + '°', cx, cy - 5);
+    ctx.font = '12px Segoe UI'; ctx.fillStyle = '#9bb7d4'; ctx.fillText(currentUnit === 'C' ? 'Celsius' : 'Fahrenheit', cx, cy + 25);
+}
+
+function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const W = canvas.parentElement.clientWidth - 20, H = 200;
+    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    return { ctx, W, H };
+}
+
+function drawLineChart(canvas, data, labels, opts) {
+    const { ctx, W, H } = setupCanvas(canvas);
+    if(!data || data.length === 0) return;
+    const pad = { top: 20, right: 20, bottom: 30, left: 40 };
+    const cw = W - pad.left - pad.right, ch = H - pad.top - pad.bottom;
+    const min = Math.min(...data) - 2, max = Math.max(...data) + 2, range = max - min || 1;
+    const step = cw / (data.length - 1 || 1);
+    ctx.font = '10px Segoe UI'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (i / 4) * ch, v = max - (i / 4) * range;
+        ctx.fillStyle = 'rgba(180,210,240,0.6)'; ctx.fillText(Math.round(v) + '°', pad.left - 6, y);
+        ctx.strokeStyle = 'rgba(127,201,255,0.1)'; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = '#9bb7d4';
+    labels.forEach((l, i) => { if (i % 3 === 0 || i === labels.length - 1) ctx.fillText(l, pad.left + i * step, H - pad.bottom + 8); });
+    const pts = data.map((v, i) => ({ x: pad.left + i * step, y: pad.top + ch - ((v - min) / range) * ch }));
+    const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ch); grad.addColorStop(0, opts.fillTop); grad.addColorStop(1, opts.fillBottom);
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pad.top + ch); pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.lineTo(pts[pts.length - 1].x, pad.top + ch); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath(); ctx.strokeStyle = opts.lineColor; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+    pts.forEach(p => { ctx.beginPath(); ctx.fillStyle = '#fff'; ctx.arc(p.x, p.y, 3, 0, 2 * Math.PI); ctx.fill(); });
+}
+
+function drawHourlyTempChart(hourly) {
+    if (!hourly?.temperature_2m) return;
+    const data = hourly.temperature_2m.slice(0, 24).map(convertTemp);
+    const times = hourly.time.slice(0, 24).map(t => new Date(t).getHours() + 'h');
+    drawLineChart(document.getElementById('hourlyTempChart'), data, times, { lineColor: '#38bdf8', fillTop: 'rgba(56,189,248,0.4)', fillBottom: 'rgba(56,189,248,0)' });
+}
+
+function drawWeeklyChart(daily) {
+    if (!daily?.temperature_2m_max) return;
+    const canvas = document.getElementById('weeklyChart');
+    const { ctx, W, H } = setupCanvas(canvas);
+    const highs = daily.temperature_2m_max.map(convertTemp), lows = daily.temperature_2m_min.map(convertTemp);
+    const labels = daily.time.map(d => new Date(d).toLocaleDateString('en', { weekday: 'short' }));
+    const pad = { top: 20, right: 20, bottom: 30, left: 40 };
+    const cw = W - pad.left - pad.right, ch = H - pad.top - pad.bottom;
+    const all = [...highs, ...lows], min = Math.min(...all) - 2, max = Math.max(...all) + 2, range = max - min || 1;
+    const step = cw / (highs.length - 1 || 1);
+    ctx.font = '10px Segoe UI'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (i / 4) * ch, v = max - (i / 4) * range;
+        ctx.fillStyle = 'rgba(180,210,240,0.6)'; ctx.fillText(Math.round(v) + '°', pad.left - 6, y);
+        ctx.strokeStyle = 'rgba(127,201,255,0.1)'; ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+    }
+    const drawSeries = (data, color) => {
+        const pts = data.map((v, i) => ({ x: pad.left + i * step, y: pad.top + ch - ((v - min) / range) * ch }));
+        ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+        pts.forEach(p => { ctx.beginPath(); ctx.fillStyle = '#fff'; ctx.arc(p.x, p.y, 3, 0, 2 * Math.PI); ctx.fill(); });
+    };
+    drawSeries(highs, '#fb7185'); drawSeries(lows, '#38bdf8');
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = '#9bb7d4';
+    labels.forEach((l, i) => ctx.fillText(l, pad.left + i * step, H - pad.bottom + 8));
+    ctx.font = '11px Segoe UI'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#fb7185'; ctx.fillText('● High', 50, 10); ctx.fillStyle = '#38bdf8'; ctx.fillText('● Low', 110, 10);
+}
+
+checkBackend();
+</script>
 </body>
 </html>
