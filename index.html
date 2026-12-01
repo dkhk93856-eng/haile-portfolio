@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haile Kenenisa Urgecha | Portfolio</title>
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts (Inter & Fira Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+    <nav class="navbar">
+        <a href="#hero" class="logo">HK.dev</a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact" class="btn-nav">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+    <section id="hero">
+        <div class="hero-background"></div>
+        
+        <div class="hero-container">
+            <!-- Left Side: Text Content -->
+            <div class="hero-content">
+                <p class="greeting">WELCOME TO MY PORTFOLIO</p>
+                <h1 class="name">Hi, I'm Haile<br><span>Kenenisa</span></h1>
+                <h2 class="title">Professional Web Developer</h2>
+                
+                <p class="summary">
+                    I am a passionate developer dedicated to building beautiful, responsive, and user-friendly web applications. I specialize in turning complex problems into simple, elegant digital solutions.
+                </p>
+
+                <!-- Tech Stack Badges -->
+                <div class="hero-specialties">
+                    <span><i class="fab fa-html5"></i> HTML5</span>
+                    <span><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span><i class="fab fa-js"></i> JavaScript</span>
+                    <span><i class="fab fa-react"></i> React</span>
+                </div>
+
+                <!-- Call to Action Buttons -->
+                <div class="hero-btns">
+                    <a href="#projects" class="btn primary-btn">View My Work <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn outline-btn">Hire Me</a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="hero-socials">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Right Side: Profile Image -->
+            <div class="hero-photo-container">
+                <div class="photo-decoration"></div>
+                <div class="hero-photo-frame">
+                    <img src="image.png" alt="Haile Kenenisa Profile" class="hero-profile-pic">
+                </div>
+                <div class="photo-caption">
+                    <span class="online-dot"></span> Available for work
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+    =========================================== -->
+    <section id="about" class="section">
+        <h2 class="section-title">About <span>Me</span></h2>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Developing with Purpose</h3>
+                <p>
+                    Hello! I'm Haile, a developer based in Ethiopia. My journey in web development started with a curiosity about how websites work, and it has grown into a full-time passion. 
+                </p>
+                <p>
+                    I enjoy the challenge of creating seamless user experiences. Whether it's a simple landing page or a complex web application, I focus on writing clean code and designing intuitive interfaces.
+                </p>
+                
+                <div class="about-details">
+                    <div><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</div>
+                    <div><i class="fas fa-graduation-cap"></i> Computer Science</div>
+                    <div><i class="fas fa-code"></i> Full Stack Developer</div>
+                </div>
+            </div>
+
+            <div class="about-highlight">
+                <div class="highlight-icon"><i class="fas fa-rocket"></i></div>
+                <h3>My Mission</h3>
+                <p>To leverage technology to solve real-world problems and help businesses establish a strong, professional online presence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SKILLS SECTION
+    =========================================== -->
+    <section id="skills" class="section">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        
+        <div class="skills-grid">
+            <!-- Skill 1 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                <h3>HTML & CSS</h3>
+                <p>Building clean, semantic layouts and responsive designs.</p>
+                <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
+            </div>
+
+            <!-- Skill 2 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-js"></i></div>
+                <h3>JavaScript</h3>
+                <p>Creating interactive, dynamic, and functional web applications.</p>
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+
+            <!-- Skill 3 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fab fa-react"></i></div>
+                <h3>React.js</h3>
+                <p>Developing modern, component-based user interfaces.</p>
+                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            </div>
+
+            <!-- Skill 4 -->
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fas fa-database"></i></div>
+                <h3>Backend & DB</h3>
+                <p>Working with Node.js, Express, and MongoDB.</p>
+                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PROJECTS SECTION
+    =========================================== -->
+    <section id="projects" class="section">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <p class="section-intro">Here are some of the projects I have worked on recently.</p>
+
+        <div class="project-list">
+            
+            <!-- Project 1: FitTrack Pro -->
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="fittruck.png.png" alt="FitTrack Pro Dashboard" class="project-img">
+                </div>
+                <div class="project-info">
+                    <p class="project-overline">WEB APPLICATION</p>
+                    <h3 class="project-title">FitTrack Pro</h3>
+                    <p class="project-description">
+                        A comprehensive fitness tracking dashboard that allows users to log workouts, track calories, and monitor their daily progress. Built with a focus on clean UI and data visualization.
+                    </p>
+                    <ul class="project-tech">
+                        <li>HTML/CSS</li>
+                        <li>JavaScript</li>
+                        <li>Chart.js</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="#" class="btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="link-btn">View Code <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Weather Forecast App -->
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="Weather Forecast App Dashboard.png.png" alt="Weather Forecast App" class="project-img">
+                </div>
+                <div class="project-info">
+                    <p class="project-overline">API INTEGRATION</p>
+                    <h3 class="project-title">Weather Forecast App</h3>
+                    <p class="project-description">
+                        A real-time weather application that fetches data from a public API. It features a sleek dark-mode design, showing current conditions, a 7-day forecast, and detailed metrics like humidity and wind speed.
+                    </p>
+                    <ul class="project-tech">
+                        <li>JavaScript</li>
+                        <li>REST API</li>
+                        <li>CSS Flexbox</li>
+                    </ul>
+                    <div class="project-actions">
+                        <a href="#" class="btn-primary">Live Demo <i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="link-btn">View Code <i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+    =========================================== -->
+    <section id="contact" class="section">
+        <div class="contact-container">
+            <h2 class="contact-title">Let's Work Together</h2>
+            <p class="contact-text">
+                I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+            </p>
+            
+            <div class="contact-links">
+                <a href="mailto:haile@example.com" class="contact-item">
+                    <i class="fas fa-envelope"></i> haile@example.com
+                </a>
+                <a href="tel:+251900000000" class="contact-item">
+                    <i class="fas fa-phone-alt"></i> +251 900 000 000
+                </a>
+                <a href="https://t.me/yourusername" target="_blank" class="contact-item">
+                    <i class="fab fa-telegram-plane"></i> @haile_dev
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="footer">
+        <div class="socials">
+            <a href="#"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+        <p>Designed & Built by Haile Kenenisa Urgecha</p>
+        <p class="copyright">&copy; 2026 Haile Kenenisa. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
